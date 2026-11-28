@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: translator-app-offline
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: streamlit run src/main.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
